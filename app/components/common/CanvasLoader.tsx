@@ -83,7 +83,7 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
 
             <ScrollControls pages={4} damping={0.4} maxSpeed={1} distance={1} style={{ zIndex: 1 }}>
               {props.children}
-              <Preloader />
+              {!isMobile && <Preloader />}
             </ScrollControls>
 
             {!isMobile && <Preload all />}
