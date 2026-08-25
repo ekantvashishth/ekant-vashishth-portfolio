@@ -14,6 +14,7 @@ import Preloader from "./Preloader";
 import ProgressLoader from "./ProgressLoader";
 import { ScrollHint } from "./ScrollHint";
 import ThemeSwitcher from "./ThemeSwitcher";
+import MobilePortfolio from "./MobilePortfolio";
 // import {Perf} from "r3f-perf"
 
 const CanvasLoader = (props: { children: React.ReactNode }) => {
@@ -62,6 +63,10 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
     backgroundRepeat: "repeat",
     backgroundSize: "100px",
   };
+
+  if (isMobile) {
+    return <MobilePortfolio />;
+  }
 
   return (
     <div className="h-[100dvh] wrapper relative">
