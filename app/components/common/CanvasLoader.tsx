@@ -29,7 +29,7 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
     bottom: 0,
     left: 0,
     right: 0,
-    opacity: 0,
+    opacity: 1,
     overflow: "hidden",
     ...(mounted && !isMobile && {
       inset: '1rem',
@@ -70,7 +70,12 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
           shadows
           style={canvasStyle}
           ref={canvasRef}
-          dpr={[1, 2]}>
+          dpr={[1, 2]}
+          fallback={
+            <div className="absolute inset-0 flex items-center justify-center bg-black px-6 text-center text-white">
+              <p className="max-w-md text-sm">This experience needs WebGL enabled in your browser.</p>
+            </div>
+          }>
           {/* <Perf/> */}
           <Suspense fallback={null}>
             <ambientLight intensity={0.5} />
