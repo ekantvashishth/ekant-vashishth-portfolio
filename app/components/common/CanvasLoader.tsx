@@ -67,10 +67,11 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
     <div className="h-[100dvh] wrapper relative">
       <div className="h-[100dvh] relative" ref={ref}>
         <Canvas className="base-canvas"
-          shadows
+          shadows={!isMobile}
           style={canvasStyle}
           ref={canvasRef}
-          dpr={[1, 2]}
+          dpr={isMobile ? 1 : [1, 2]}
+          gl={{ antialias: !isMobile, powerPreference: "low-power" }}
           fallback={
             <div className="absolute inset-0 flex items-center justify-center bg-black px-6 text-center text-white">
               <p className="max-w-md text-sm">This experience needs WebGL enabled in your browser.</p>
@@ -85,7 +86,7 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
               <Preloader />
             </ScrollControls>
 
-            <Preload all />
+            {!isMobile && <Preload all />}
           </Suspense>
           <AdaptiveDpr pixelated/>
         </Canvas>
